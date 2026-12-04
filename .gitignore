@@ -4,3 +4,4 @@ video/node_modules/
 mineracao/perfil_navegador/
 __pycache__/
 *.pyc
+mineracao/dados/estado.json

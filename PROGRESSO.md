@@ -15,6 +15,11 @@
 - WhatsApp/CallMeBot: número + API key no .env da máquina do monitor
 - Webhook/API da Kiwify (Fase 10)
 
+## Fase 1 — Mineração (scripts prontos, aguardando rodada no PC)
+- [x] mineracao/biblioteca.py, extrator.py, agrupar.py, palavras_chave.yaml
+- [x] Teste ponta a ponta com Biblioteca simulada (mineracao/testes/)
+- [ ] Rodada real no PC do usuário (--teste primeiro)
+
 ## Atualizações
 - Critério de mineração definido: sem nicho fixo, ofertas mais escaladas, BR + mundo (ALL + 10 mercados), pt/en/es
 - Repositório privado: github.com/pedrutails-ship-it/operacao-ofertas
