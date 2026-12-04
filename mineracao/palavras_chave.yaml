@@ -1,0 +1,160 @@
+# Palavras-chave da mineração (Biblioteca de Anúncios busca no TEXTO do anúncio).
+# prioridade 1 = sinais mais fortes de produto digital low-ticket (preço/entrega).
+# Cada idioma só é buscado nos países do seu grupo (evita buscas inúteis).
+
+paises_por_idioma:
+  pt: ["BR", "PT"]
+  en: ["ALL", "US", "GB", "CA", "AU"]
+  es: ["ALL", "MX", "ES", "CO", "AR"]
+
+pt:
+  prioridade_1:   # preço + entrega digital
+    - "por apenas"
+    - "apenas R$ 19,90"
+    - "apenas R$ 27"
+    - "apenas R$ 29,90"
+    - "apenas R$ 37"
+    - "apenas R$ 47"
+    - "acesso imediato"
+    - "acesso vitalício"
+    - "pagamento único"
+    - "sem mensalidade"
+    - "receba no WhatsApp"
+    - "receba no seu e-mail"
+    - "download imediato"
+    - "garantia de 7 dias"
+  prioridade_2:   # formato do produto
+    - "material em PDF"
+    - "pronto para imprimir"
+    - "kit completo"
+    - "modelos prontos"
+    - "arquivos editáveis"
+    - "bônus exclusivos"
+    - "guia completo"
+    - "mais de 100 atividades"
+    - "mais de 200 modelos"
+    - "mais de 500 receitas"
+    - "500 atividades prontas"
+    - "1000 modelos editáveis"
+    - "100 receitas por apenas"
+    - "mais de 1000 páginas"
+    - "kit completo para iniciantes"
+    - "pacote de recursos"
+    - "kit de ferramentas digital"
+    - "guia de bolso"
+    - "sistema pronto para usar"
+  prioridade_3:   # promessa/tempo (mais ruidosas)
+    - "30 dias de transformação"
+    - "desafio de 21 dias"
+    - "365 mensagens diárias"
+    - "10 minutos por dia"
+    - "com apenas 15 minutos por dia"
+    - "plano de ação de 7 dias"
+    - "calendário de 30 dias"
+    - "tudo em um só lugar"
+    - "nunca mais sofra com"
+    - "aprenda sem precisar de"
+    - "preço simbólico"
+    - "por somente"
+    - "formato digital"
+
+en:
+  prioridade_1:
+    - "for only"
+    - "for just"
+    - "just $7"
+    - "just $17"
+    - "only $9.99"
+    - "only $19.99"
+    - "only $27"
+    - "only $47"
+    - "instant access"
+    - "instant download"
+    - "lifetime access"
+    - "one-time payment"
+    - "no subscription"
+    - "60-day money-back guarantee"
+  prioridade_2:
+    - "PDF guide"
+    - "digital download"
+    - "printable bundle"
+    - "ready to print"
+    - "ready to use"
+    - "mega bundle"
+    - "ultimate bundle"
+    - "editable templates"
+    - "exclusive bonuses"
+    - "complete guide"
+    - "step-by-step guide"
+    - "100+ templates"
+    - "200+ activities"
+    - "500+ recipes"
+    - "500 ready-to-use activities"
+    - "1000 editable templates"
+    - "100 recipes for only"
+    - "over 1000 pages"
+    - "complete beginner's kit"
+    - "resource bundle"
+    - "digital toolkit"
+    - "pocket guide"
+    - "done-for-you system"
+  prioridade_3:
+    - "30-day transformation"
+    - "21-day challenge"
+    - "365 daily messages"
+    - "10 minutes a day"
+    - "just 15 minutes a day"
+    - "7-day action plan"
+    - "30-day calendar"
+    - "everything in one place"
+    - "never struggle with"
+    - "learn without needing"
+
+es:
+  prioridade_1:
+    - "por solo"
+    - "por apenas"
+    - "acceso inmediato"
+    - "acceso de por vida"
+    - "pago único"
+    - "sin mensualidad"
+    - "descarga inmediata"
+    - "recíbelo en WhatsApp"
+    - "garantía de 7 días"
+  prioridade_2:
+    - "guía en PDF"
+    - "listo para imprimir"
+    - "kit completo"
+    - "plantillas editables"
+    - "bonos exclusivos"
+    - "guía completa"
+    - "más de 100 actividades"
+    - "más de 500 recetas"
+    - "más de 1000 páginas"
+    - "kit para principiantes"
+    - "paquete de recursos"
+    - "sistema listo para usar"
+  prioridade_3:
+    - "transformación de 30 días"
+    - "reto de 21 días"
+    - "10 minutos al día"
+    - "plan de acción de 7 días"
+    - "todo en un solo lugar"
+    - "nunca más sufras con"
+
+# Estratégias além da palavra-chave
+bola_de_neve:
+  ativo: true
+  # Toda página anunciante com >= N anúncios ativos tem a biblioteca INTEIRA dela minerada
+  # (pega ofertas que não usam nenhuma das palavras acima).
+  min_anuncios_para_expandir: 15
+  max_paginas_expandidas_por_dia: 30
+
+busca_por_dominio:
+  ativo: true   # testa a busca pelos domínios de checkout/entrega no texto do anúncio
+  termos: ["kiwify", "hotmart", "eduzz", "ticto", "perfectpay", "pay.", "clickbank", "digistore24", "gumroad", "stan.store"]
+
+ritmo:
+  buscas_por_sessao: 40          # ~1h de navegação lenta; o resto vai para a próxima sessão
+  ordem: "prioridade_1 -> bola_de_neve -> prioridade_2 -> prioridade_3"
+  pular_busca_repetida_dias: 3   # não refaz a mesma busca x país dentro de 3 dias

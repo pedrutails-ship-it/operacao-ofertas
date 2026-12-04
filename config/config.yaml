@@ -2,7 +2,8 @@ operacao:
   # Sem nicho fixo: minerar as ofertas MAIS ESCALADAS de qualquer nicho.
   nichos: []                            # vazio = todos os nichos
   # Palavras genéricas de resposta direta, por idioma (ampliar com o tempo)
-  palavras_chave_busca:
+  palavras_chave_arquivo: "mineracao/palavras_chave.yaml"   # lista completa lá
+  palavras_chave_busca_legado:
     pt: ["método", "protocolo", "garantia de 7 dias", "acesso imediato", "oferta especial", "receita", "passo a passo"]
     en: ["method", "protocol", "60-day guarantee", "instant access", "limited offer", "recipe", "step by step"]
     es: ["método", "protocolo", "garantía de 7 días", "acceso inmediato", "oferta especial", "receta", "paso a paso"]
