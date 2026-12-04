@@ -35,6 +35,7 @@ meta_ads:
   pixel_id: "XXXXXXXX"                  # PENDENTE
   moeda: "BRL"
   fuso: "America/Sao_Paulo"
+  app_id: "1473859144100080"
   api_version: "v23.0"
   orcamento_teste_por_conjunto: 50
   max_orcamento_diario_por_campanha: 1500
