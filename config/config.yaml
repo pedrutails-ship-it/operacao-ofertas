@@ -30,9 +30,17 @@ mineracao:
   pausa_max_s: 6
 
 meta_ads:
-  ad_account_ids: ["act_XXXXXXXX"]      # PENDENTE
-  page_id: "XXXXXXXX"                   # PENDENTE
-  pixel_id: "XXXXXXXX"                  # PENDENTE
+  # Todas liberadas para operar. Pixel padrão por conta:
+  contas:
+    - id: "act_1067185423021434"   # CA 1 MAXSCALE
+      pixel_id: "2200976107117629" # pixel 01
+    - id: "act_1407078620813103"   # CA 2 (pixel "30 DIAS COM DEUS" fica para a oferta atual dele)
+      pixel_id: "2200976107117629" # pixel 01 (compartilhado) - trocar se criar pixel próprio
+    - id: "act_1121291500550123"   # CA 3
+      pixel_id: "2171726346777155" # PIXEL 03
+  ad_account_ids: ["act_1067185423021434", "act_1407078620813103", "act_1121291500550123"]
+  page_id: "116199361444337"            # Página "Alejandra Cruz"
+  usuario_sistema: "claude-operacao"
   moeda: "BRL"
   fuso: "America/Sao_Paulo"
   app_id: "1473859144100080"
@@ -43,7 +51,7 @@ meta_ads:
   criar_campanhas_pausadas: true
 
 gateway:
-  plataforma: "kiwify"                  # PENDENTE confirmar
+  plataforma: "kiwify"
   webhook_vendas: true
 
 regras:
@@ -73,4 +81,5 @@ regras:
     roas_minimo: 1.5
 
 notificacoes:
-  canal: "telegram"
+  canal: "whatsapp"
+  provedor_whatsapp: "callmebot"        # grátis, mensagens para o seu próprio número
