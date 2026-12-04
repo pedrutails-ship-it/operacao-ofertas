@@ -13,3 +13,8 @@
 ## Pendências
 - Seção 2 do CLAUDE.md (contexto) está vazia
 - IDs Meta (conta, página, pixel), gateway, Telegram
+
+## Atualizações
+- Critério de mineração definido: sem nicho fixo, ofertas mais escaladas, BR + mundo (ALL + 10 mercados), pt/en/es
+- Repositório privado: github.com/pedrutails-ship-it/operacao-ofertas
+- Pendente: token Meta válido (Usuário do Sistema) no secret de graph.facebook.com
