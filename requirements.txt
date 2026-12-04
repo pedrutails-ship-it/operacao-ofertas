@@ -1,0 +1,7 @@
+playwright
+pyyaml
+requests
+facebook-business
+jinja2
+python-dotenv
+openpyxl

@@ -1,0 +1,75 @@
+operacao:
+  # Sem nicho fixo: minerar as ofertas MAIS ESCALADAS de qualquer nicho.
+  nichos: []                            # vazio = todos os nichos
+  # Palavras genéricas de resposta direta, por idioma (ampliar com o tempo)
+  palavras_chave_busca:
+    pt: ["método", "protocolo", "garantia de 7 dias", "acesso imediato", "oferta especial", "receita", "passo a passo"]
+    en: ["method", "protocol", "60-day guarantee", "instant access", "limited offer", "recipe", "step by step"]
+    es: ["método", "protocolo", "garantía de 7 días", "acceso inmediato", "oferta especial", "receta", "paso a paso"]
+  # ALL = todos os países (opção da Biblioteca de Anúncios). Depois detalha por mercado.
+  paises: ["ALL", "BR", "US", "MX", "ES", "PT", "CO", "AR", "GB", "CA", "AU"]
+  idioma_mineracao: ["pt", "en", "es"]
+  idioma_producao: "pt-BR"              # idioma em que EU modelo a oferta (confirmar)
+  ticket_alvo: null                     # sem filtro de preço na mineração
+
+mineracao:
+  min_anuncios_ativos_por_pagina: 15
+  min_dias_rodando: 7
+  max_ofertas_no_relatorio: 15
+  # Ranking = escala: mais anúncios ativos, mais tempo rodando, mais criativos
+  # duplicados, mais páginas rodando a mesma oferta, presença em vários países.
+  pesos_score:
+    anuncios_ativos: 30
+    dias_rodando: 25
+    criativos_duplicados: 15
+    paginas_mesma_oferta: 15
+    paises_rodando: 10
+    frequencia_feed_organico: 5
+  perfil_navegador: "mineracao/perfil_navegador"
+  pausa_min_s: 2
+  pausa_max_s: 6
+
+meta_ads:
+  ad_account_ids: ["act_XXXXXXXX"]      # PENDENTE
+  page_id: "XXXXXXXX"                   # PENDENTE
+  pixel_id: "XXXXXXXX"                  # PENDENTE
+  moeda: "BRL"
+  fuso: "America/Sao_Paulo"
+  api_version: "v23.0"
+  orcamento_teste_por_conjunto: 50
+  max_orcamento_diario_por_campanha: 1500
+  max_gasto_diario_total: 3000
+  criar_campanhas_pausadas: true
+
+gateway:
+  plataforma: "kiwify"                  # PENDENTE confirmar
+  webhook_vendas: true
+
+regras:
+  janela_avaliacao_horas: 24
+  corte:
+    - nome: "IC caro"
+      condicao: "gasto >= 1.5 * cpa_alvo AND custo_por_ic > 25"
+      acao: "pausar_conjunto"
+    - nome: "Sem IC"
+      condicao: "gasto >= 2 * custo_por_ic_alvo AND ics == 0"
+      acao: "pausar_anuncio"
+    - nome: "ROI negativo"
+      condicao: "gasto >= 2 * cpa_alvo AND roas < 1.0"
+      acao: "pausar_conjunto"
+  escala:
+    - nome: "ROI bom"
+      condicao: "roas >= 2.0 AND compras >= 3"
+      acao: "aumentar_orcamento"
+      percentual: 25
+      max_aumentos_por_dia: 1
+    - nome: "ROI excelente"
+      condicao: "roas >= 3.0 AND compras >= 5 durante 2 janelas"
+      acao: "duplicar_conjunto_com_orcamento_maior"
+  metas:
+    cpa_alvo: 60
+    custo_por_ic_alvo: 15
+    roas_minimo: 1.5
+
+notificacoes:
+  canal: "telegram"
