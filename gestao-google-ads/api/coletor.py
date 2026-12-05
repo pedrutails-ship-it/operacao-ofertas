@@ -17,6 +17,7 @@ Só lê dados. Não altera nada na conta.
 import argparse
 import csv
 import json
+import os
 import sys
 import unicodedata
 from datetime import date, timedelta
@@ -71,7 +72,15 @@ def main() -> None:
     ini30 = (date.fromisoformat(a.fim) - timedelta(days=29)).isoformat()
     periodo30 = f"segments.date BETWEEN '{ini30}' AND '{a.fim}'"
 
-    client = GoogleAdsClient.load_from_storage(a.config)
+    # Na nuvem do Claude, as credenciais vêm das variáveis GOOGLE_ADS_* do ambiente;
+    # no computador, do google-ads.yaml gerado pelo autorizar.py.
+    if Path(a.config).exists():
+        client = GoogleAdsClient.load_from_storage(a.config)
+    elif os.environ.get("GOOGLE_ADS_DEVELOPER_TOKEN"):
+        os.environ.setdefault("GOOGLE_ADS_USE_PROTO_PLUS", "True")
+        client = GoogleAdsClient.load_from_env()
+    else:
+        sys.exit("Sem credenciais: crie o google-ads.yaml ou defina as variáveis GOOGLE_ADS_*.")
 
     try:
         # Grupos de anúncios (no relatório, a tabela "Campanhas")
