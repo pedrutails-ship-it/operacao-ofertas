@@ -1,0 +1,2 @@
+google-ads>=35
+google-auth-oauthlib>=1.2

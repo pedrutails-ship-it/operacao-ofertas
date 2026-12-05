@@ -37,7 +37,7 @@ const CARTOES = [
 
 function cartao(c) {
   const m = d.metricas[c.chave];
-  if (!m) return '';
+  if (!m || m.atual === null || m.atual === undefined) return '';
   const f = fmt[c.f];
   let variacao = '';
   if (m.anterior !== undefined && m.anterior !== null && Number(m.anterior) !== 0) {

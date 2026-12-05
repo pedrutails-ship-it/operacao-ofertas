@@ -9,3 +9,6 @@ mineracao/dados/estado.json
 # dados de clientes (Google Ads) ficam fora do repositório até o usuário confirmar
 gestao-google-ads/*/dados/
 gestao-google-ads/*/relatorios/
+gestao-google-ads/api/google-ads.yaml
+gestao-google-ads/api/client_secret*.json
+gestao-google-ads/*/analise/

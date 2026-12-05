@@ -1,0 +1,7 @@
+# Copie para google-ads.yaml (ou gere com autorizar.py). NUNCA suba o google-ads.yaml para o Git.
+developer_token: SEU_DEVELOPER_TOKEN
+client_id: SEU_CLIENT_ID.apps.googleusercontent.com
+client_secret: SEU_CLIENT_SECRET
+refresh_token: SEU_REFRESH_TOKEN
+login_customer_id: 1234567890   # ID do MCC, só números
+use_proto_plus: True
