@@ -14,7 +14,7 @@ def box(fr):
     d=(g<22).astype(np.uint8)
     # fecha os buracos das letras brancas dentro da caixa
     d=cv2.morphologyEx(d,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_RECT,(25,11))).astype(bool)
-    good=np.array([maxrun(r)>=90 for r in d])
+    good=np.array([maxrun(r)>=40 for r in d])
     if good.sum()<15: return None
     # bloco contínuo de linhas boas mais próximo do centro típico (y=935)
     idx=np.where(good)[0]; groups=np.split(idx,np.where(np.diff(idx)>2)[0]+1)
@@ -26,7 +26,7 @@ def box(fr):
         y0,y1=max(y0,895-RY0),min(y1,982-RY0)
     h=y1-y0+1
     cols=np.where(d[y0:y1+1].sum(0)>=min(25,0.6*h))[0]
-    if len(cols)<90: return None
+    if len(cols)<40: return None
     return (RX0+cols.min(),RY0+y0,RX0+cols.max(),RY0+y1)
 p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(fps),"-i","-",
   "-c:v","libx264","-crf","16","-preset","slow","-pix_fmt","yuv420p","-movflags","+faststart",dst],stdin=subprocess.PIPE)
