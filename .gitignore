@@ -5,3 +5,4 @@ mineracao/perfil_navegador/
 __pycache__/
 *.pyc
 mineracao/dados/estado.json
+conteudo/**/*.mp4
