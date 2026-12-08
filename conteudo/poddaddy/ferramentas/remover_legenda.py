@@ -2,14 +2,31 @@ import cv2, numpy as np, sys, subprocess
 src,dst=sys.argv[1],sys.argv[2]
 cap=cv2.VideoCapture(src); fps=cap.get(5); W=int(cap.get(3)); H=int(cap.get(4))
 RX0,RX1,RY0,RY1=30,410,870,995
+def maxrun(row):
+    # maior sequência contínua de True na linha
+    r=np.concatenate(([0],row.astype(np.int8),[0]))
+    dd=np.diff(r); st=np.where(dd==1)[0]; en=np.where(dd==-1)[0]
+    return (en-st).max() if len(st) else 0
 def box(fr):
+    """Acha a caixa preta da legenda: linhas com uma faixa escura contínua >= 90px,
+    agrupadas em bloco contínuo que passa pela faixa típica da legenda (y 900-975)."""
     g=cv2.cvtColor(fr[RY0:RY1,RX0:RX1],cv2.COLOR_BGR2GRAY)
-    d=(g<22)
-    rows=np.where(d.mean(1)>0.55)[0]
-    if len(rows)<15: return None
-    y0,y1=rows.min(),rows.max()
-    cols=np.where(d[y0:y1+1].mean(0)>0.55)[0]
-    if len(cols)<100: return None
+    d=(g<22).astype(np.uint8)
+    # fecha os buracos das letras brancas dentro da caixa
+    d=cv2.morphologyEx(d,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_RECT,(25,11))).astype(bool)
+    good=np.array([maxrun(r)>=90 for r in d])
+    if good.sum()<15: return None
+    # bloco contínuo de linhas boas mais próximo do centro típico (y=935)
+    idx=np.where(good)[0]; groups=np.split(idx,np.where(np.diff(idx)>2)[0]+1)
+    c=935-RY0
+    grp=min(groups,key=lambda gr: 0 if gr[0]<=c<=gr[-1] else min(abs(gr[0]-c),abs(gr[-1]-c)))
+    if len(grp)<15: return None
+    y0,y1=grp[0],grp[-1]
+    if y1-y0>80:   # fundo escuro grudado na caixa: limita à faixa da legenda
+        y0,y1=max(y0,895-RY0),min(y1,982-RY0)
+    h=y1-y0+1
+    cols=np.where(d[y0:y1+1].sum(0)>=min(25,0.6*h))[0]
+    if len(cols)<90: return None
     return (RX0+cols.min(),RY0+y0,RX0+cols.max(),RY0+y1)
 p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(fps),"-i","-",
   "-c:v","libx264","-crf","16","-preset","slow","-pix_fmt","yuv420p","-movflags","+faststart",dst],stdin=subprocess.PIPE)
