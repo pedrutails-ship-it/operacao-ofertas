@@ -264,3 +264,9 @@ Produza todos os entregáveis prometidos na página, completos e com conteúdo d
 - [ ] Criativos de imagem e vídeo aprovados
 - [ ] Campanhas criadas (dry-run aprovado)
 - [ ] Monitor rodando, regras testadas em simulação, logs e notificações funcionando
+
+---
+
+## 9. CONTEÚDO DO PERFIL (vídeos traduzidos)
+
+Quando eu mandar um vídeo do meu perfil, siga `conteudo/poddaddy/PROCESSO.md`: devolva o vídeo sem legenda e a narração traduzida para pt-BR dividida em partes de menos de 500 caracteres.
