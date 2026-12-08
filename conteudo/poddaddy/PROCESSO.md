@@ -12,5 +12,7 @@ O usuário é dono dos vídeos. Para cada vídeo enviado, entregar SEMPRE:
    `python3 conteudo/poddaddy/ferramentas/dividir_voiceover.py conteudo/poddaddy/<slug>/voiceover_pt.txt`
    Entregar as partes no chat, cada uma num bloco para copiar.
 
+4. **Título + legenda do post do Instagram** (`post.md`): título curto e chamativo; legenda breve e objetiva (2–3 linhas, uma pergunta para gerar comentário, poucas hashtags). Sem afirmar como fato o que o vídeo trata como hipótese.
+
 Pasta de cada vídeo: `conteudo/poddaddy/<slug>/`. Os vídeos não vão para o git (`.gitignore`); o texto vai. O vídeo é enviado ao usuário como arquivo.
 Avisar se o roteiro tiver afirmação factual duvidosa.

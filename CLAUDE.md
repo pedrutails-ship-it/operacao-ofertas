@@ -269,4 +269,4 @@ Produza todos os entregáveis prometidos na página, completos e com conteúdo d
 
 ## 9. CONTEÚDO DO PERFIL (vídeos traduzidos)
 
-Quando eu mandar um vídeo do meu perfil, siga `conteudo/poddaddy/PROCESSO.md`: devolva o vídeo sem legenda e a narração traduzida para pt-BR dividida em partes de menos de 500 caracteres.
+Quando eu mandar um vídeo do meu perfil, siga `conteudo/poddaddy/PROCESSO.md`: devolva o vídeo sem legenda e a narração traduzida para pt-BR dividida em partes de menos de 500 caracteres, mais título e legenda breve para o post do Instagram.
