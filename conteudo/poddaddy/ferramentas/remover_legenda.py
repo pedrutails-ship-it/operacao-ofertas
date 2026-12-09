@@ -1,7 +1,7 @@
 import cv2, numpy as np, sys, subprocess
 src,dst=sys.argv[1],sys.argv[2]
 cap=cv2.VideoCapture(src); fps=cap.get(5); W=int(cap.get(3)); H=int(cap.get(4))
-RX0,RX1,RY0,RY1=20,440,865,995
+RX0,RX1,RY0,RY1=10,560,865,995
 def maxrun(row):
     # maior sequência contínua de True na linha
     r=np.concatenate(([0],row.astype(np.int8),[0]))
