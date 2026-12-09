@@ -1,7 +1,7 @@
 import cv2, numpy as np, sys, subprocess
 src,dst=sys.argv[1],sys.argv[2]
 cap=cv2.VideoCapture(src); fps=cap.get(5); W=int(cap.get(3)); H=int(cap.get(4))
-RX0,RX1,RY0,RY1=30,410,870,995
+RX0,RX1,RY0,RY1=20,440,865,995
 def maxrun(row):
     # maior sequência contínua de True na linha
     r=np.concatenate(([0],row.astype(np.int8),[0]))
@@ -23,7 +23,7 @@ def box(fr):
     if len(grp)<15: return None
     y0,y1=grp[0],grp[-1]
     if y1-y0>80:   # fundo escuro grudado na caixa: limita à faixa da legenda
-        y0,y1=max(y0,895-RY0),min(y1,982-RY0)
+        y0,y1=max(y0,876-RY0),min(y1,986-RY0)
     h=y1-y0+1
     cols=np.where(d[y0:y1+1].sum(0)>=min(25,0.6*h))[0]
     if len(cols)<40: return None

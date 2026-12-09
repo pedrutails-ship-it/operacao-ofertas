@@ -4,7 +4,7 @@ O usuário é dono dos vídeos. Para cada vídeo enviado, entregar SEMPRE:
 
 1. **Vídeo sem legenda** (`<slug>_sem_legenda.mp4`): sem legenda queimada, sem áudio, só as imagens.
    - `python3 conteudo/poddaddy/ferramentas/remover_legenda.py entrada.mp4 saida_bruta.mp4`
-     (detecta a caixa preta da legenda por quadro e preenche; a região de busca é x 30–410, y 870–995 em 720×1280; ajuste se o layout mudar)
+     (detecta a caixa preta da legenda por quadro e preenche; região de busca x 20–440, y 865–995 em 720×1280; ajuste se o layout mudar)
    - Depois reduzir: `ffmpeg -i saida_bruta.mp4 -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -movflags +faststart -an <slug>_sem_legenda.mp4`
    - Manter a marca d'água lateral, salvo pedido contrário. Conferir com uma folha de quadros se não sobrou texto.
 2. **Narração traduzida para pt-BR** (`voiceover_pt.txt`): roteiro lido das legendas quadro a quadro (o ambiente não baixa modelos de transcrição), tradução natural, números por extenso, reticências para pausas.
