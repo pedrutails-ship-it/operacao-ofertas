@@ -2,6 +2,10 @@ import cv2, numpy as np, sys, subprocess
 src,dst=sys.argv[1],sys.argv[2]
 cap=cv2.VideoCapture(src); fps=cap.get(5); W=int(cap.get(3)); H=int(cap.get(4))
 RX0,RX1,RY0,RY1=10,560,865,995
+# opcional: argv[3]=centro y da caixa (padrão 935). Ex.: 887 para caixa em ~854-920
+CY=int(sys.argv[3]) if len(sys.argv)>3 else 935
+RY0,RY1=CY-70,CY+60
+CL0,CL1=CY-59,CY+51
 def maxrun(row):
     # maior sequência contínua de True na linha
     r=np.concatenate(([0],row.astype(np.int8),[0]))
@@ -18,12 +22,12 @@ def box(fr):
     if good.sum()<15: return None
     # bloco contínuo de linhas boas mais próximo do centro típico (y=935)
     idx=np.where(good)[0]; groups=np.split(idx,np.where(np.diff(idx)>2)[0]+1)
-    c=935-RY0
+    c=CY-RY0
     grp=min(groups,key=lambda gr: 0 if gr[0]<=c<=gr[-1] else min(abs(gr[0]-c),abs(gr[-1]-c)))
     if len(grp)<15: return None
     y0,y1=grp[0],grp[-1]
     if y1-y0>80:   # fundo escuro grudado na caixa: limita à faixa da legenda
-        y0,y1=max(y0,876-RY0),min(y1,986-RY0)
+        y0,y1=max(y0,CL0-RY0),min(y1,CL1-RY0)
     h=y1-y0+1
     cols=np.where(d[y0:y1+1].sum(0)>=min(25,0.6*h))[0]
     if len(cols)<40: return None
